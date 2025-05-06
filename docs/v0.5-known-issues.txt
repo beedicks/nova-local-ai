@@ -1,0 +1,7 @@
+NOVA v.05 Current Issues:
+
+- Recognizes voice, but doesn't actually search when I'm done speaking
+- Text queries arrive at the right answer, but then get stuck in an infinite loop
+- Depreciated ollama/llama3/llama2 modules need to be updated
+- Startup batch file is not working as intended
+- Interface is simple, but needs to be formatted better for readability
