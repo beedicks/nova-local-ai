@@ -1,0 +1,5 @@
+.env
+__pycache__/
+memory_store/
+*.log
+temp_input.txt
