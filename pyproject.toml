@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nova-local-ai"
+version = "1.0.0"
+description = "NOVA: a local AI voice assistant built on Ollama and LangChain"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Brian Dixon" }]
+requires-python = ">=3.11"
+dependencies = [
+    "langchain-core>=0.3",
+    "langchain-ollama>=0.2",
+    "ddgs>=9.0",
+    "python-dotenv>=1.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+# Microphone, local speech-to-text and text-to-speech
+voice = [
+    "SpeechRecognition>=3.10",
+    "PyAudio>=0.2.14",
+    "faster-whisper>=1.0",
+    "pyttsx3>=2.90",
+]
+# Semantic long-term memory (falls back to a keyword store without these)
+memory = [
+    "langchain-chroma>=0.1",
+    "chromadb>=0.5",
+]
+dev = ["pytest>=8.0", "pyflakes>=3.0"]
+
+[project.scripts]
+nova = "nova.cli:main"
+
+[project.urls]
+Repository = "https://github.com/beedicks/nova-local-ai"
+
+[tool.setuptools]
+packages = ["nova"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
