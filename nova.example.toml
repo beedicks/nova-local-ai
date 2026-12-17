@@ -1,0 +1,32 @@
+# NOVA settings. Copy this file to nova.toml (next to where you run NOVA, or
+# in %USERPROFILE%\.nova\) and change what you need. Anything you leave out
+# keeps its default. API keys go in .env, never here.
+
+[model]
+chat_model = "llama3.1:8b"          # must support tool calling (llama3.1, llama3.2, qwen2.5...)
+embedding_model = "nomic-embed-text"
+ollama_url = "http://localhost:11434"
+temperature = 0.3
+
+[agent]
+max_steps = 5        # most model calls per question; stops runaway loops
+history_turns = 6    # recent exchanges kept as context
+
+[search]
+provider = "duckduckgo"   # or "serpapi" (needs SERPAPI_API_KEY in .env)
+max_results = 4
+
+[memory]
+enabled = true
+auto_save = false    # true = save every Q&A, not only "remember ..." notes
+recall_results = 3
+# path = "C:/Users/you/.nova/memory"
+
+[voice]
+enabled = true
+wake_word = "nova"
+whisper_model = "base"   # tiny = fastest, small = most accurate
+tts_voice = "en-IE"      # part of a voice name or language, e.g. "Irish", "Hazel", "en-GB"
+tts_rate = 175
+pause_seconds = 0.8
+greeting = "Greetings Dixon. NOVA is online and awaiting queries."
