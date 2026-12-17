@@ -1,5 +1,12 @@
 .env
 __pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
 memory_store/
+nova.toml
 *.log
 temp_input.txt
+.pytest_cache/
