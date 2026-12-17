@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install NOVA and test tools
+        # Voice and Chroma extras are skipped: the tests mock the model,
+        # microphone and memory database, so CI needs no audio or Ollama.
+        run: pip install -e ".[dev]"
+      - name: Lint (pyflakes)
+        run: python -m pyflakes nova tests
+      - name: Run the tests
+        run: python -m pytest -q
+      - name: Command-line entry point works
+        run: nova --version
